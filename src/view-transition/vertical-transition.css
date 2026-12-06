@@ -1,0 +1,35 @@
+/**
+ * Vertical — incoming page reveals from an edge.
+ * Keep the old snapshot visible so the clipped region does not show the canvas.
+ */
+[data-style="vertical"]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  z-index: 1;
+}
+
+[data-style="vertical"]::view-transition-new(root) {
+  z-index: 2;
+  mix-blend-mode: normal;
+  animation: vertical-reveal 1s ease;
+  animation-fill-mode: both;
+  clip-path: inset(0 0 0 0);
+}
+
+@keyframes vertical-reveal {
+  from {
+    clip-path: inset(var(--from, 0 0 100% 0));
+  }
+}
+
+[data-theme="dark"] {
+  --from: 0 0 100% 0;
+}
+
+[data-theme="light"] {
+  --from: 100% 0 0 0;
+}
+
+[data-theme="system"] {
+  --from: 0 100% 0 0;
+}
