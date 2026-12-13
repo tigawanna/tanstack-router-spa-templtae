@@ -1,5 +1,6 @@
 {
-  "name": "template",
+  "name": "tanstack-router-spa-template",
+  "description": "A basic tanstack router template without tanstack start server features , Ideal for mbedding inot webviews for desktop/mobile apps or SPA only dashboards",
   "private": true,
   "type": "module",
   "imports": {
